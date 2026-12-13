@@ -6,6 +6,11 @@
   gap: clamp(0.75rem, 1.5vh, 1.25rem);
 }
 
+.project-image-link {
+  display: block;
+  width: fit-content;
+}
+
 .project img {
   width: 100%;
   max-width: 320px;
@@ -57,9 +62,35 @@
 @media (max-width: 640px) {
     .project {
         max-width: 100%;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 0.9rem;
+        padding-top: 14px;
+        border-top: 1px dashed rgba(255, 255, 255, 0.35);
+    }
+
+    .project-image-link {
+        flex-shrink: 0;
     }
 
     .project img {
-        max-width: 100%;
+        width: 96px;
+        height: 96px;
+        max-width: 96px;
+        flex-shrink: 0;
+    }
+
+    .project-info h3 {
+        font-size: 1rem;
+    }
+
+    .project-info p {
+        font-size: 0.85rem;
+        color: #d4d4d4;
+        line-height: 1.4;
+    }
+
+    .project-links a {
+        font-size: 0.82rem;
     }
 }
