@@ -1,20 +1,36 @@
+import { useState } from "react"
 import "./navbar.css"
 import { Link, NavLink } from "react-router"
-import { FaGithub, FaLinkedin, FaMailBulk } from "react-icons/fa"
+import { FaGithub, FaLinkedin, FaMailBulk, FaBars, FaTimes } from "react-icons/fa"
 
 export default function NavBar(){
+    const [menuOpen, setMenuOpen] = useState(false)
+
+    const closeMenu = () => setMenuOpen(false)
+
     return(
-        <nav className="navbar">
-            <div className="navbar-left">
-                <Link to="/"><h3>Sai Ganesh</h3></Link>
+        <nav className={`navbar${menuOpen ? " open" : ""}`}>
+            <div className="navbar-top">
+                <div className="navbar-left">
+                    <Link to="/" onClick={closeMenu}><h3>Sai Ganesh</h3></Link>
+                </div>
+                <button
+                    type="button"
+                    className="navbar-toggle"
+                    onClick={() => setMenuOpen((prev) => !prev)}
+                    aria-expanded={menuOpen}
+                    aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+                >
+                    {menuOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
+                </button>
             </div>
 
             <div className="navbar-middle">
                 <div className="sections">
-                    <NavLink to="/about">About</NavLink>
-                    <NavLink to="/skills">Skills</NavLink>
-                    <NavLink to="/projects">Projects</NavLink>
-                    <NavLink to="/blogs">Blogs</NavLink>
+                    <NavLink to="/about" onClick={closeMenu}>About</NavLink>
+                    <NavLink to="/skills" onClick={closeMenu}>Skills</NavLink>
+                    <NavLink to="/projects" onClick={closeMenu}>Projects</NavLink>
+                    <NavLink to="/blogs" onClick={closeMenu}>Blogs</NavLink>
                 </div>
             </div>
 

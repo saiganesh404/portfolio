@@ -5,8 +5,7 @@
     justify-content: center;
     align-items: center;
     gap: clamp(0.75rem, 3vh, 1.25rem);
-    min-height: 85vh;
-    min-height: calc(100dvh - 70px);
+    min-height: calc(100dvh - 100px);
     text-align: center;
 }
 

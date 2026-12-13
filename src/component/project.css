@@ -17,14 +17,6 @@
   aspect-ratio: 1 / 1;
   object-fit: cover;
   display: block;
-
-  filter: grayscale(100%);
-  transition: filter 0.2s;
-}
-
-.project img:hover{
-    filter: grayscale(40%);
-    transition: filter 0.2s;
 }
 
 .project-info{
