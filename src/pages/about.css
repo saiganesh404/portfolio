@@ -2,11 +2,31 @@
     padding: 15px;
     display: flex;
     flex-direction: column;
-    gap: clamp(1rem, 3vh, 4rem);
+    gap: clamp(1rem, 3vh, 3rem);
+}
+
+.about-intro{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.about-intro h3{
+    line-height: 1.6;
+    font-weight: normal;
 }
 
 .cards{
     border-top: white dashed 1px;
-    padding-top: 10px;
-    padding-bottom: 10px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.cards h4{
+    font-weight: normal;
+    color: #d4d4d4;
+    line-height: 1.5;
 }

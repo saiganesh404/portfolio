@@ -1,16 +1,17 @@
 .project {
   width: 100%;
-  max-width: 350px; /* Control overall card size from the parent */
+  max-width: 350px;
   display: flex;
   flex-direction: column;
-  gap: clamp(1rem, 1vh, 2rem);
+  gap: clamp(0.75rem, 1.5vh, 1.25rem);
 }
 
 .project img {
-  width: clamp(15rem, 15vw, 20rem);
-  aspect-ratio: 1 / 1; /* Automatically calculates height proportionally */
-  object-fit: cover;    /* Fills the box cleanly without stretching */
-  display: block;       /* Removes the tiny gap underneath inline images */
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
 
   filter: grayscale(100%);
   transition: filter 0.2s;
@@ -21,6 +22,29 @@
     transition: filter 0.2s;
 }
 
+.project-info{
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.project-links{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.25rem;
+}
+
+.project-links a{
+    color: #a0a0a0;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.project-links a:hover{
+    color: white;
+}
+
 .project a{
     color: white;
     text-decoration: none;
@@ -28,4 +52,14 @@
 
 .project a:hover{
     text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+    .project {
+        max-width: 100%;
+    }
+
+    .project img {
+        max-width: 100%;
+    }
 }

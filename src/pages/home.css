@@ -4,19 +4,39 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: clamp(0.2rem, 3vh, 1rem);
-    min-height: 90vh;
+    gap: clamp(0.75rem, 3vh, 1.25rem);
+    min-height: 85vh;
+    min-height: calc(100dvh - 70px);
     text-align: center;
 }
 
+.home h1{
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    line-height: 1.2;
+}
+
+.home h3{
+    font-size: clamp(1rem, 3.2vw, 1.25rem);
+    line-height: 1.5;
+    font-weight: normal;
+}
+
+.home-links{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
 .home a{
-    color: grey;
+    color: #a0a0a0;
     text-decoration: none;
     font-weight: bolder;
 }
 
 .home a:hover{
-    color: #7a7a7a;
+    color: white;
     text-decoration: underline;
     cursor: pointer;
 }

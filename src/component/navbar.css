@@ -7,6 +7,21 @@
     border-bottom: white dashed 1px;
 }
 
+.navbar-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-toggle{
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 6px;
+}
+
 .navbar-right{
     display: flex;
     justify-content: space-between;
@@ -25,6 +40,8 @@
 
 .navbar-right a{
     color: white;
+    display: inline-flex;
+    align-items: center;
 }
 
 .navbar-right a:hover{
@@ -37,7 +54,8 @@
     color: white;
 }
 
-.sections a:hover {
+.sections a:hover,
+.sections a.active {
     text-decoration: underline;
 }
 
@@ -45,4 +63,58 @@
     list-style-type: none;
     display: flex;
     gap: clamp(1rem, 3vw, 3rem);
+}
+
+@media (max-width: 640px) {
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .navbar-top {
+        width: 100%;
+    }
+
+    .navbar-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .navbar-middle,
+    .navbar-right {
+        display: none;
+    }
+
+    .navbar.open .navbar-middle {
+        display: block;
+        padding-top: 14px;
+        margin-top: 12px;
+        border-top: 1px dashed rgba(255, 255, 255, 0.35);
+    }
+
+    .navbar.open .sections {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .navbar.open .sections a {
+        display: block;
+        padding: 10px 0;
+        font-size: 1.05rem;
+    }
+
+    .navbar.open .navbar-right {
+        display: flex;
+        justify-content: flex-start;
+        gap: 1.25rem;
+        padding-top: 12px;
+        margin-top: 8px;
+        border-top: 1px dashed rgba(255, 255, 255, 0.25);
+    }
+
+    .navbar.open .navbar-right a {
+        padding: 6px 0;
+    }
 }
